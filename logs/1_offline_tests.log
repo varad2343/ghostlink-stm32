@@ -1,0 +1,33 @@
+PASS  crc32('123456789') == 0xCBF43926 
+PASS  example frame header 
+PASS  encode/parse round trip 
+PASS  split packet (byte by byte) 
+PASS  two packets in one read 
+PASS  banner skipped + corrupted frame resync 
+PASS  bad LEN frame resync 
+PASS  decode_stats order 
+PASS  clean 4000-byte transfer chunks=63 sha=MATCH
+PASS  clean: no retransmissions 
+PASS  fault corruption   injected=2 retrans=2 timeouts=0 dup=0 crc=2
+PASS  fault loss         injected=2 retrans=2 timeouts=2 dup=0 crc=0
+PASS  fault duplicate    injected=2 retrans=0 timeouts=0 dup=2 crc=0
+PASS  fault ack_loss     injected=2 retrans=2 timeouts=2 dup=2 crc=0
+PASS  fault interruption injected=2 retrans=2 timeouts=2 dup=2 crc=0
+PASS  all five faults together {'corruption': 1, 'loss': 1, 'duplicate': 1, 'ack_loss': 1, 'interruption': 1}
+PASS  oversize FILE_START -> NACK 7 
+PASS  bad READ_REQ -> NACK 8 
+PASS  out-of-order seq -> NACK 6 
+PASS  send_data on NACK 6 raises SendFailed 
+PASS  dead link -> SendFailed after 6 attempts 
+PASS  GBN W=2 clean 4000 bytes 
+PASS  GBN W=4 clean 4000 bytes 
+PASS  GBN W=8 clean 4000 bytes 
+PASS  GBN W=8 adaptive clean 4000 bytes 
+PASS  GBN W=8 all five faults {'corruption': 1, 'loss': 1, 'duplicate': 1, 'ack_loss': 1, 'interruption': 1}
+PASS  GBN W=8 adaptive all five faults {'corruption': 1, 'loss': 1, 'duplicate': 1, 'ack_loss': 1, 'interruption': 1}
+PASS  GBN gap inside window -> silent drop 
+PASS  GBN beyond window -> NACK 6 
+PASS  GBN dead link -> SendFailed 
+PASS  adaptive RTO (Jacobson/Karels, floor, ceiling, fixed 0.3 s) 
+
+31/31 checks passed

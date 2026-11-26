@@ -1,0 +1,37 @@
+
+1. Idle
+  expected: dim only
+  measured: dim 1.49s
+  short blinks = 0, long flashes = 0
+
+2. Clean file (2000 bytes)
+  expected: dim, off gap, 1 long flash, off gap, dim
+  measured: dim 0.35s, off 0.39s, BRIGHT 1.00s, off 0.40s, dim 1.51s
+  short blinks = 0, long flashes = 1
+
+3. File with one corrupted packet (CRC error)
+  expected: 1 short blink, then 1 long flash
+  measured: dim 0.10s, off 0.40s, BRIGHT 0.25s, off 1.05s, BRIGHT 1.00s, off 0.40s, dim 1.97s
+  short blinks = 1, long flashes = 1
+
+4. Wrong sequence number (NACK 6)
+  expected: 2 short blinks
+  measured: dim 0.01s, off 0.39s, BRIGHT 0.25s, off 0.25s, BRIGHT 0.25s, off 0.65s, dim 0.70s
+  short blinks = 2, long flashes = 0
+
+5. File too big (NACK 7)
+  expected: 3 short blinks
+  measured: off 0.40s, BRIGHT 0.25s, off 0.25s, BRIGHT 0.25s, off 0.25s, BRIGHT 0.25s, off 0.65s, dim 0.70s
+  short blinks = 3, long flashes = 0
+
+6. Bad read range (NACK 8)
+  expected: 4 short blinks
+  measured: off 0.40s, BRIGHT 0.25s, off 0.25s, BRIGHT 0.25s, off 0.25s, BRIGHT 0.25s, off 0.25s, BRIGHT 0.25s, off 0.65s, dim 0.70s
+  short blinks = 4, long flashes = 0
+
+7. Unknown message type (NACK 4)
+  expected: 5 short blinks
+  measured: off 0.40s, BRIGHT 0.25s, off 0.25s, BRIGHT 0.25s, off 0.25s, BRIGHT 0.25s, off 0.25s, BRIGHT 0.25s, off 0.25s, BRIGHT 0.25s, off 0.65s, dim 0.71s
+  short blinks = 5, long flashes = 0
+
+LED CHECK: ALL PATTERNS CORRECT

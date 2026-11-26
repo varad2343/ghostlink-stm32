@@ -1,0 +1,14 @@
+GhostLink CRC32 benchmark on the chip (NUCLEO-G0B1RE, COM10), 19-11-2026
+Method: BENCH_REQ (0x50). The board runs gl_crc32() over a 64-byte buffer 100 times (byte 0 = run
+number, so every run differs) and times it with SysTick: clock = CPU clock 16 MHz (HSI16), so
+1 count = 1 cycle = 62.5 ns. Time = ms_ticks * 16000 + (15999 - SYST_CVR), resolution 1 cycle.
+The 100 results are ADDED (32-bit) as a check against zlib on the PC (XOR is useless here: CRC is
+linear and the XOR of these 100 CRCs is 0). Measured 5 times per build (interrupts stay on: the
+SysTick 1 ms interrupt is counted inside the time, the line is idle).
+
+build             flash text  data  bss    boot self-test 0xCBF43926   cycles/100 runs (5 queries)        per 64 B        sum check (board = PC)
+bitwise (-CrcBitwise) 2972 B  4     17604  GHOSTLINK READY (pass)      524178 524187 524186 524183 524185  ~5242 cyc = 327.6 us  0x2080E3CE = 0x2080E3CE
+table (default)       4012 B  4     17604  GHOSTLINK READY (pass)      99425  99455  99423  99423  99424   ~994 cyc  = 62.1 us   0x2080E3CE = 0x2080E3CE
+Original firmware before this work: text 2720 B, data 0, bss 16836 B (256-byte ring, bitwise CRC).
+Table = 1040 B more flash than bitwise (1024 B table + code), 5.27x faster.
+The default table build is the one flashed afterwards.

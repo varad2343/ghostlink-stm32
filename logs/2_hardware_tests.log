@@ -1,0 +1,15 @@
+PASS  CRC self-test vector 0xCBF43926  
+PASS  banner (optional)  not seen (board already running)
+PASS  STATS_REQ answered  frames_ok=65008
+PASS  clean 4000-byte transfer  chunks=63 stored=63 bytes=4000 0.56 s
+PASS  clean SHA-256 match  960c1e92df206a8f
+PASS  fault corruption  injected=2 retrans=2 timeouts=0 stm_dup=0 stm_crc=2 SHA MATCH
+PASS  fault loss  injected=2 retrans=2 timeouts=2 stm_dup=0 stm_crc=0 SHA MATCH
+PASS  fault duplicate  injected=2 retrans=0 timeouts=0 stm_dup=2 stm_crc=0 SHA MATCH
+PASS  fault ack_loss  injected=2 retrans=2 timeouts=2 stm_dup=2 stm_crc=0 SHA MATCH
+PASS  fault interruption  injected=2 retrans=2 timeouts=2 stm_dup=2 stm_crc=0 SHA MATCH
+PASS  oversize FILE_START -> NACK 7  FILE_START(16385) refused: NACK 7
+PASS  bad READ_REQ -> NACK 8  NACK seq=3 len=1 reason=8
+PASS  out-of-order seq 15 (expected 10) -> NACK 6  NACK seq=15 len=1 reason=6
+
+TOTAL: 13/13 checks passed

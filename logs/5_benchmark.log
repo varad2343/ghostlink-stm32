@@ -1,0 +1,85 @@
+GhostLink ARQ benchmark
+start 19-11-2026 23:33:08   end 19-11-2026 23:45:17   port COM10   reps 5   runs 270
+firmware: table CRC32 build, 994 cycles per 64-byte CRC (BENCH_REQ)
+Theoretical UART limit (DATA direction): 115200 baud / 10 bits per byte x 64/(64+12) = 9701 B/s
+time = DATA phase only: first DATA write until ACK of the last chunk
+       (RESET, FILE_START, STATS and readback not included).
+Conditions with 'interruption' include its 1.5 s port-closed pause.
+Faults: corruption@chunk 3, loss@chunk 7, duplicate@chunk 10, ack_loss@chunk 12, interruption@chunk 15; all5 = all together.
+
+=== size 1000 bytes ===
+mode   condition    | time s:                                                  | B/s:                                                      | eff% | retx | tmo | MATCH | PASS
+saw    clean        | mean 0.141 med 0.141 sd 0.000 min 0.140 max 0.141        | mean 7105 med 7098 sd 21 min 7090 max 7142                   | 73.2 |  0.0 | 0.0 | 5/5 | 5/5
+saw    corruption   | mean 0.150 med 0.150 sd 0.000 min 0.149 max 0.150        | mean 6675 med 6666 sd 19 min 6665 max 6708                   | 68.8 |  1.0 | 0.0 | 5/5 | 5/5
+saw    loss         | mean 0.447 med 0.442 sd 0.010 min 0.441 max 0.464        | mean 2238 med 2262 sd 48 min 2155 max 2268                   | 23.1 |  1.0 | 1.0 | 5/5 | 5/5
+saw    duplicate    | mean 0.144 med 0.144 sd 0.001 min 0.144 max 0.145        | mean 6926 med 6944 sd 29 min 6895 max 6949                   | 71.4 |  0.0 | 0.0 | 5/5 | 5/5
+saw    ack_loss     | mean 0.464 med 0.462 sd 0.006 min 0.459 max 0.474        | mean 2154 med 2164 sd 28 min 2110 max 2179                   | 22.2 |  1.0 | 1.0 | 5/5 | 5/5
+saw    interruption | mean 1.987 med 1.987 sd 0.010 min 1.975 max 1.998        | mean 503 med 503 sd 2 min 500 max 506                        |  5.2 |  1.0 | 1.0 | 5/5 | 5/5
+saw    all5         | mean 2.637 med 2.638 sd 0.026 min 2.598 max 2.671        | mean 379 med 379 sd 4 min 374 max 385                        |  3.9 |  4.0 | 3.0 | 5/5 | 5/5
+gbn8a  clean        | mean 0.105 med 0.105 sd 0.000 min 0.105 max 0.105        | mean 9525 med 9524 sd 3 min 9523 max 9530                    | 98.2 |  0.0 | 0.0 | 5/5 | 5/5
+gbn8a  corruption   | mean 0.158 med 0.158 sd 0.000 min 0.158 max 0.158        | mean 6328 med 6329 sd 2 min 6325 max 6331                    | 65.2 |  8.0 | 0.0 | 5/5 | 5/5
+gbn8a  loss         | mean 0.262 med 0.260 sd 0.009 min 0.250 max 0.275        | mean 3820 med 3848 sd 135 min 3634 max 3999                  | 39.4 |  8.0 | 1.0 | 5/5 | 5/5
+gbn8a  duplicate    | mean 0.112 med 0.112 sd 0.000 min 0.112 max 0.112        | mean 8925 med 8924 sd 4 min 8921 max 8931                    | 92.0 |  0.0 | 0.0 | 5/5 | 5/5
+gbn8a  ack_loss     | mean 0.105 med 0.105 sd 0.000 min 0.105 max 0.105        | mean 9523 med 9520 sd 7 min 9516 max 9533                    | 98.2 |  0.0 | 0.0 | 5/5 | 5/5
+gbn8a  interruption | mean 1.681 med 1.681 sd 0.001 min 1.681 max 1.682        | mean 595 med 595 sd 0 min 594 max 595                        |  6.1 |  8.0 | 1.0 | 5/5 | 5/5
+gbn8a  all5         | mean 1.735 med 1.735 sd 0.001 min 1.734 max 1.736        | mean 576 med 576 sd 0 min 576 max 577                        |  5.9 | 16.0 | 1.0 | 5/5 | 5/5
+gbn2   clean        | mean 0.105 med 0.105 sd 0.000 min 0.105 max 0.105        | mean 9524 med 9524 sd 1 min 9522 max 9525                    | 98.2 |  0.0 | 0.0 | 5/5 | 5/5
+gbn2   all5         | mean 1.973 med 1.967 sd 0.009 min 1.966 max 1.983        | mean 507 med 508 sd 2 min 504 max 509                        |  5.2 |  6.0 | 2.0 | 5/5 | 5/5
+gbn4   clean        | mean 0.105 med 0.105 sd 0.000 min 0.105 max 0.105        | mean 9524 med 9523 sd 5 min 9520 max 9531                    | 98.2 |  0.0 | 0.0 | 5/5 | 5/5
+gbn4   all5         | mean 2.007 med 2.006 sd 0.010 min 1.995 max 2.019        | mean 498 med 498 sd 2 min 495 max 501                        |  5.1 | 12.0 | 2.0 | 5/5 | 5/5
+
+=== size 4000 bytes ===
+mode   condition    | time s:                                                  | B/s:                                                      | eff% | retx | tmo | MATCH | PASS
+saw    clean        | mean 0.564 med 0.564 sd 0.001 min 0.563 max 0.564        | mean 7097 med 7092 sd 7 min 7091 max 7105                    | 73.2 |  0.0 | 0.0 | 5/5 | 5/5
+saw    corruption   | mean 0.572 med 0.572 sd 0.001 min 0.571 max 0.573        | mean 6996 med 6994 sd 10 min 6981 max 7006                   | 72.1 |  1.0 | 0.0 | 5/5 | 5/5
+saw    loss         | mean 0.867 med 0.866 sd 0.003 min 0.864 max 0.872        | mean 4613 med 4619 sd 18 min 4587 max 4630                   | 47.6 |  1.0 | 1.0 | 5/5 | 5/5
+saw    duplicate    | mean 0.567 med 0.568 sd 0.001 min 0.566 max 0.568        | mean 7050 med 7043 sd 12 min 7042 max 7069                   | 72.7 |  0.0 | 0.0 | 5/5 | 5/5
+saw    ack_loss     | mean 0.885 med 0.887 sd 0.008 min 0.873 max 0.894        | mean 4520 med 4509 sd 42 min 4474 max 4582                   | 46.6 |  1.0 | 1.0 | 5/5 | 5/5
+saw    interruption | mean 2.405 med 2.398 sd 0.012 min 2.393 max 2.419        | mean 1663 med 1668 sd 9 min 1654 max 1672                    | 17.1 |  1.0 | 1.0 | 5/5 | 5/5
+saw    all5         | mean 3.050 med 3.047 sd 0.014 min 3.038 max 3.071        | mean 1312 med 1313 sd 6 min 1302 max 1317                    | 13.5 |  4.0 | 3.0 | 5/5 | 5/5
+gbn8a  clean        | mean 0.414 med 0.414 sd 0.000 min 0.414 max 0.414        | mean 9661 med 9661 sd 0 min 9660 max 9661                    | 99.6 |  0.0 | 0.0 | 5/5 | 5/5
+gbn8a  corruption   | mean 0.467 med 0.467 sd 0.000 min 0.467 max 0.467        | mean 8565 med 8565 sd 1 min 8563 max 8566                    | 88.3 |  8.0 | 0.0 | 5/5 | 5/5
+gbn8a  loss         | mean 0.570 med 0.574 sd 0.011 min 0.554 max 0.582        | mean 7019 med 6968 sd 138 min 6872 max 7220                  | 72.4 |  8.0 | 1.0 | 5/5 | 5/5
+gbn8a  duplicate    | mean 0.421 med 0.421 sd 0.000 min 0.421 max 0.421        | mean 9501 med 9501 sd 1 min 9500 max 9502                    | 97.9 |  0.0 | 0.0 | 5/5 | 5/5
+gbn8a  ack_loss     | mean 0.414 med 0.414 sd 0.000 min 0.414 max 0.415        | mean 9657 med 9661 sd 9 min 9640 max 9663                    | 99.5 |  0.0 | 0.0 | 5/5 | 5/5
+gbn8a  interruption | mean 1.993 med 1.993 sd 0.000 min 1.992 max 1.993        | mean 2007 med 2007 sd 0 min 2007 max 2008                    | 20.7 |  8.0 | 1.0 | 5/5 | 5/5
+gbn8a  all5         | mean 2.045 med 2.045 sd 0.000 min 2.044 max 2.045        | mean 1956 med 1956 sd 0 min 1956 max 1957                    | 20.2 | 16.0 | 1.0 | 5/5 | 5/5
+gbn2   clean        | mean 0.414 med 0.414 sd 0.000 min 0.414 max 0.414        | mean 9661 med 9662 sd 1 min 9660 max 9662                    | 99.6 |  0.0 | 0.0 | 5/5 | 5/5
+gbn2   all5         | mean 2.288 med 2.287 sd 0.008 min 2.279 max 2.297        | mean 1749 med 1749 sd 6 min 1742 max 1755                    | 18.0 |  6.0 | 2.0 | 5/5 | 5/5
+gbn4   clean        | mean 0.414 med 0.414 sd 0.000 min 0.414 max 0.414        | mean 9662 med 9662 sd 1 min 9661 max 9663                    | 99.6 |  0.0 | 0.0 | 5/5 | 5/5
+gbn4   all5         | mean 2.316 med 2.307 sd 0.014 min 2.306 max 2.336        | mean 1727 med 1734 sd 10 min 1712 max 1735                   | 17.8 | 12.0 | 2.0 | 5/5 | 5/5
+
+=== size 16384 bytes ===
+mode   condition    | time s:                                                  | B/s:                                                      | eff% | retx | tmo | MATCH | PASS
+saw    clean        | mean 2.299 med 2.301 sd 0.004 min 2.292 max 2.302        | mean 7126 med 7120 sd 13 min 7117 max 7148                   | 73.5 |  0.0 | 0.0 | 5/5 | 5/5
+saw    corruption   | mean 2.308 med 2.309 sd 0.003 min 2.304 max 2.311        | mean 7098 med 7096 sd 9 min 7090 max 7111                    | 73.2 |  1.0 | 0.0 | 5/5 | 5/5
+saw    loss         | mean 2.619 med 2.624 sd 0.013 min 2.597 max 2.631        | mean 6256 med 6244 sd 31 min 6227 max 6309                   | 64.5 |  1.0 | 1.0 | 5/5 | 5/5
+saw    duplicate    | mean 2.305 med 2.306 sd 0.003 min 2.300 max 2.308        | mean 7108 med 7105 sd 10 min 7099 max 7123                   | 73.3 |  0.0 | 0.0 | 5/5 | 5/5
+saw    ack_loss     | mean 2.618 med 2.618 sd 0.006 min 2.613 max 2.629        | mean 6257 med 6258 sd 15 min 6232 max 6270                   | 64.5 |  1.0 | 1.0 | 5/5 | 5/5
+saw    interruption | mean 4.141 med 4.145 sd 0.008 min 4.128 max 4.146        | mean 3956 med 3953 sd 7 min 3952 max 3969                    | 40.8 |  1.0 | 1.0 | 5/5 | 5/5
+saw    all5         | mean 4.797 med 4.802 sd 0.015 min 4.773 max 4.810        | mean 3415 med 3412 sd 11 min 3406 max 3433                   | 35.2 |  4.0 | 3.0 | 5/5 | 5/5
+gbn8a  clean        | mean 1.689 med 1.689 sd 0.000 min 1.689 max 1.690        | mean 9699 med 9700 sd 2 min 9695 max 9700                    | 100.0 |  0.0 | 0.0 | 5/5 | 5/5
+gbn8a  corruption   | mean 1.742 med 1.742 sd 0.000 min 1.742 max 1.743        | mean 9404 med 9405 sd 2 min 9400 max 9406                    | 96.9 |  8.0 | 0.0 | 5/5 | 5/5
+gbn8a  loss         | mean 1.842 med 1.842 sd 0.004 min 1.835 max 1.847        | mean 8896 med 8896 sd 21 min 8870 max 8928                   | 91.7 |  8.0 | 1.0 | 5/5 | 5/5
+gbn8a  duplicate    | mean 1.696 med 1.696 sd 0.000 min 1.696 max 1.696        | mean 9660 med 9660 sd 1 min 9659 max 9661                    | 99.6 |  0.0 | 0.0 | 5/5 | 5/5
+gbn8a  ack_loss     | mean 1.689 med 1.689 sd 0.000 min 1.689 max 1.690        | mean 9699 med 9700 sd 2 min 9696 max 9701                    | 100.0 |  0.0 | 0.0 | 5/5 | 5/5
+gbn8a  interruption | mean 3.268 med 3.267 sd 0.001 min 3.267 max 3.270        | mean 5014 med 5015 sd 2 min 5010 max 5015                    | 51.7 |  8.0 | 1.0 | 5/5 | 5/5
+gbn8a  all5         | mean 3.320 med 3.320 sd 0.000 min 3.319 max 3.320        | mean 4935 med 4935 sd 1 min 4935 max 4936                    | 50.9 | 16.0 | 1.0 | 5/5 | 5/5
+gbn2   clean        | mean 1.689 med 1.689 sd 0.000 min 1.689 max 1.690        | mean 9699 med 9700 sd 3 min 9694 max 9701                    | 100.0 |  0.0 | 0.0 | 5/5 | 5/5
+gbn2   all5         | mean 3.562 med 3.561 sd 0.002 min 3.560 max 3.565        | mean 4600 med 4601 sd 2 min 4596 max 4602                    | 47.4 |  6.0 | 2.0 | 5/5 | 5/5
+gbn4   clean        | mean 1.689 med 1.689 sd 0.000 min 1.689 max 1.689        | mean 9700 med 9700 sd 0 min 9700 max 9700                    | 100.0 |  0.0 | 0.0 | 5/5 | 5/5
+gbn4   all5         | mean 3.598 med 3.598 sd 0.003 min 3.594 max 3.601        | mean 4554 med 4554 sd 4 min 4550 max 4559                    | 46.9 | 12.0 | 2.0 | 5/5 | 5/5
+
+RTT samples in ms (Karn's rule: only frames sent once; write -> ACK; in Go-Back-N
+this includes waiting behind earlier frames of the same burst):
+  gbn2   clean  n= 1675  min 1.75  mean 6.62  median 6.67  max 7.31
+  gbn2   faulty n= 1570  min 2.47  mean 6.62  median 6.66  max 13.84
+  gbn4   clean  n= 1675  min 1.66  mean 19.44  median 19.79  max 20.29
+  gbn4   faulty n= 1495  min 2.51  mean 19.53  median 19.80  max 20.41
+  gbn8a  clean  n= 1675  min 1.67  mean 44.44  median 46.14  max 46.96
+  gbn8a  faulty n= 9480  min 1.64  mean 44.61  median 46.14  max 53.31
+  saw    clean  n= 1675  min 1.75  mean 3.30  median 3.32  max 3.99
+  saw    faulty n= 9930  min 0.05  mean 3.28  median 3.32  max 4.26
+RTO floor check: RTO_MIN 0.100 s vs largest clean RTT 0.0470 s -> floor is above every clean RTT (safe)
+
+TOTAL: 270 runs, 270 SHA-256 MATCH, 270 PASS, 0 FAIL
